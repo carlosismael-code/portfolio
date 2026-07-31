@@ -3,7 +3,7 @@ title: "FinanPy"
 summary: "Assistente financeiro pessoal com agentes de IA (LangChain + LangGraph). Permite perguntas em linguagem natural sobre receitas, despesas e metas, com memória de conversa e respostas ancoradas no banco."
 stack: ["Python", "Django 5", "DRF", "LangChain", "LangGraph", "OpenAI", "PostgreSQL", "WhiteNoise"]
 order: 2
-status: ready
+status: shipped
 role: "Criador e mantenedor"
 year: 2025
 github: "https://github.com/carlosismael-code/finanpy"
