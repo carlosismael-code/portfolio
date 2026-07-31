@@ -53,12 +53,12 @@ tools, memória e validação.
 
 ## Stack
 
-- Python 3.12+
-- Django 5.2 + DRF
-- LangChain 1.0 / LangGraph 1.0
-- OpenAI (gpt-4o)
-- PostgreSQL
-- WhiteNoise, django-tailwind
+- Python 3.12
+- Django 5.0.6 + DRF 3.15.1
+- LangChain 0.3.30 / LangGraph 0.2.76
+- OpenAI via OpenRouter
+- PostgreSQL (psycopg 3.1.19)
+- WhiteNoise 6.6.0
 - Pydantic 2, pydantic-settings
 - pytest, flake8, isort
 
