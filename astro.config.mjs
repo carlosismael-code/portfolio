@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://ismaelcarlos.dev',
+  site: 'https://ismael-carlos.vercel.app',
   integrations: [
     tailwind({ applyBaseStyles: false }),
     mdx(),

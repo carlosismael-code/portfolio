@@ -16,7 +16,7 @@ export const SITE = {
     linkedin:  'https://www.linkedin.com/in/ismael-carlos-7b6212236',
     whatsapp: 'https://wa.me/5531999409582',
   },
-  url: 'https://ismaelcarlos.dev',
+  url: 'https://ismael-carlos.vercel.app',
   ogImage: '/og-image.png',
   locale: 'pt-BR',
 };
