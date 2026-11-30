@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://portfolio-ecru-ten-vm2hdsx3of.vercel.app',
+  site: 'https://portfolio-ismael-carlos.vercel.app',
   integrations: [
     tailwind({ applyBaseStyles: false }),
     mdx(),
