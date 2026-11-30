@@ -10,7 +10,7 @@ export const SITE = {
     label: 'Aberto a oportunidades',
     available: true,
   },
-  email: 'carlosismaael974@gmail.com',
+  email: 'carlosismael974@gmail.com',
   social: {
     github: 'https://github.com/carlosismael-code',
     linkedin:  'https://www.linkedin.com/in/ismael-carlos-7b6212236',
