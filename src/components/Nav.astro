@@ -4,13 +4,13 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-40 font-mono text-[var(--text-xs)] tracking-wide select-none border-b border-[var(--border)] nav-bg backdrop-blur-sm"
+  class="fixed top-0 left-0 right-0 z-40 font-mono text-[length:var(--text-2xs)] uppercase tracking-label select-none border-b border-[var(--border-subtle)] nav-bg backdrop-blur-md"
   style="height: var(--top-nav-height)"
 >
   <div class="container-page h-full flex items-center justify-between">
     <a
       href="/"
-      class="flex items-center gap-2 text-[var(--fg)] no-underline hover:text-[var(--accent)] transition-colors"
+      class="flex items-center gap-2.5 text-[var(--fg)] no-underline hover:text-[var(--accent)] transition-colors"
       style="transition-duration: var(--motion-fast)"
       aria-label={`${SITE.name} — home`}
     >
@@ -27,7 +27,7 @@ const currentPath = Astro.url.pathname;
           <span class="glyph__cell" data-filled="false"></span>
         </span>
       </span>
-      <span class="font-medium text-[13px] lowercase">{SITE.shortName}</span>
+      <span class="font-medium">{SITE.shortName}</span>
     </a>
 
     <nav class="hidden md:flex items-center gap-1" aria-label="Navegação principal">
@@ -38,7 +38,7 @@ const currentPath = Astro.url.pathname;
             <a
               href={item.href}
               class:list={[
-                'px-3 py-1.5 text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase transition-colors relative',
+                'px-3 py-1.5 text-[var(--fg-secondary)] hover:text-[var(--accent)] no-underline transition-colors relative',
                 { 'text-[var(--fg)]': isActive },
               ]}
               style="transition-duration: var(--motion-fast)"
@@ -53,9 +53,7 @@ const currentPath = Astro.url.pathname;
 
     <div class="flex items-center gap-2">
       {SITE.status.available && (
-        <span
-          class="hidden sm:inline-flex items-center gap-2 px-3 py-1 text-[var(--text-2xs)] text-[var(--fg-secondary)] lowercase"
-        >
+        <span class="hidden xl:inline-flex items-center gap-2 whitespace-nowrap px-3 py-1 text-[var(--fg-secondary)]">
           <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
             <span class="absolute inline-flex h-full w-full rounded-full bg-[var(--status.ok)] opacity-60 animate-ping"></span>
             <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--status.ok)]"></span>
@@ -67,9 +65,9 @@ const currentPath = Astro.url.pathname;
       <button
         type="button"
         data-theme-toggle
-        class="inline-flex items-center gap-2 px-2 py-1 text-[var(--text-2xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] transition-colors"
+        class="inline-flex items-center gap-2 px-2 py-1 text-[var(--fg-secondary)] hover:text-[var(--accent)] transition-colors"
         style="transition-duration: var(--motion-fast)"
-        aria-label="Alternar tema"
+        aria-label="Alternar tema (espaço / sanctum)"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -86,12 +84,12 @@ const currentPath = Astro.url.pathname;
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
         </svg>
-        <span data-theme-label class="lowercase">auto</span>
+        <span data-theme-label>sanctum</span>
       </button>
 
       <a
         href={`mailto:${SITE.email}`}
-        class="hidden sm:inline-flex items-center gap-2 px-3 py-1 text-[var(--text-2xs)] text-[var(--fg)] border border-[var(--fg-tertiary)] hover:border-[var(--accent)] no-underline transition-colors"
+        class="hidden sm:inline-flex items-center gap-2 px-3 py-1 text-[var(--fg)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] no-underline transition-colors"
         style="transition-duration: var(--motion-fast)"
       >
         email
@@ -128,14 +126,14 @@ const currentPath = Astro.url.pathname;
 <div
   id="mobile-menu"
   hidden
-  class="md:hidden fixed top-[var(--top-nav-height)] left-0 right-0 z-30 border-b border-[var(--border)] nav-bg-strong backdrop-blur-md"
+  class="md:hidden fixed top-[var(--top-nav-height)] left-0 right-0 z-30 border-b border-[var(--border-subtle)] nav-bg-strong backdrop-blur-md"
 >
-  <nav class="container-page py-4 flex flex-col gap-1" aria-label="Navegação mobile">
+  <nav class="container-page py-4 flex flex-col gap-1 font-mono text-[length:var(--text-xs)] uppercase tracking-label" aria-label="Navegação mobile">
     {
       NAV.map((item) => (
         <a
           href={item.href}
-          class="px-3 py-2 text-sm font-mono text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase"
+          class="px-3 py-2 text-[var(--fg-secondary)] hover:text-[var(--accent)] no-underline"
         >
           {item.label}
         </a>
@@ -143,7 +141,7 @@ const currentPath = Astro.url.pathname;
     }
     <a
       href={`mailto:${SITE.email}`}
-      class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-mono text-[var(--fg)] border border-[var(--fg-tertiary)] no-underline"
+      class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2 text-[var(--fg)] border border-[var(--border)] no-underline"
     >
       email
     </a>
@@ -177,7 +175,7 @@ const currentPath = Astro.url.pathname;
     const html = document.documentElement;
     const label = document.querySelector('[data-theme-label]');
     if (label) {
-      label.textContent = html.classList.contains('dark') ? 'light' : 'dark';
+      label.textContent = html.classList.contains('dark') ? 'sanctum' : 'espaço';
     }
   })();
 </script>

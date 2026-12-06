@@ -3,34 +3,37 @@ import { SITE } from '~/consts';
 ---
 
 <section
-  class="relative min-h-[50vh] min-h-[50dvh] flex items-center overflow-hidden pt-[calc(var(--top-nav-height)+var(--space-7))] pb-[calc(var(--space-8)*2)]"
+  id="hero"
+  class="relative flex items-center overflow-hidden min-h-[88vh] pt-[calc(var(--top-nav-height)+var(--space-8))] pb-[var(--space-7)]"
   aria-labelledby="hero-title"
 >
-  <div class="dot-grid" aria-hidden="true">
-    <div class="dot-grid__pattern"></div>
+  <div class="starfield" aria-hidden="true">
+    <div class="starfield__nebula"></div>
+    <div class="starfield__stars--far"></div>
+    <div class="starfield__stars"></div>
+    <div class="starfield__stars--near"></div>
   </div>
-  <div class="data-rain" aria-hidden="true"></div>
 
-  <div class="container-page relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-    <div class="relative z-10">
+  <div class="container-page relative z-10 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] items-center">
+    <div class="relative">
+      <p class="system-annotation reveal">
+        <span class="text-[var(--accent)]">//</span> back-end developer · brasil
+      </p>
+
       <h1
         id="hero-title"
-        class="font-display font-semibold tracking-tighter2 text-[var(--text-xxl)] leading-[1.05] text-balance max-w-2xl reveal"
-        style="margin-bottom: var(--space-4)"
+        class="font-display font-medium uppercase tracking-tighter2 leading-[0.98] text-[length:var(--text-xxl)] text-balance mt-6 reveal"
       >
         {SITE.tagline}
       </h1>
 
-      <p
-        class="font-mono text-[var(--text-sm)] text-[var(--fg-secondary)] max-w-md leading-relaxed reveal"
-        style="margin-bottom: var(--space-6)"
-      >
+      <p class="mt-7 max-w-xl text-[var(--fg-secondary)] leading-relaxed text-[length:var(--text-md)] reveal">
         {SITE.description}
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 reveal">
+      <div class="mt-9 flex flex-wrap items-center gap-3 reveal">
         <a href="#projects" class="btn btn--primary">
-          ver projetos
+          ver projetos <span aria-hidden="true" class="ml-1">→</span>
         </a>
         <a href={`mailto:${SITE.email}`} class="btn btn--secondary">
           entrar em contato
@@ -38,24 +41,37 @@ import { SITE } from '~/consts';
       </div>
     </div>
 
-    <div class="relative z-10 flex justify-center">
-      <div class="relative w-full max-w-sm aspect-[3/4] border border-[var(--border)] bg-[var(--bg-alt)] overflow-hidden group">
+    <div class="relative flex justify-center lg:justify-end">
+      <div
+        class="group relative w-full max-w-sm aspect-[3/4] border border-[var(--border)] bg-[var(--bg-alt)] overflow-hidden reveal"
+      >
         <img
           src="/photo.jpg"
           alt={`Foto de ${SITE.name}`}
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          class="absolute inset-0 w-full h-full object-cover grayscale-[15%] transition-transform duration-700 group-hover:scale-105"
           loading="eager"
           decoding="async"
           width="480"
           height="640"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/40 via-transparent to-transparent pointer-events-none"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-[var(--bg)]/10 to-transparent pointer-events-none"
+        >
+        </div>
+        <div
+          class="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-3 backdrop-blur-sm"
+        >
+          <span class="font-mono text-[length:var(--text-2xs)] uppercase tracking-label text-[var(--fg-secondary)]">
+            {SITE.name}
+          </span>
+          <span class="font-mono text-[length:var(--text-2xs)] uppercase tracking-label text-[var(--accent)]">2026</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-2 z-10 reveal">
-    <span class="font-mono text-[var(--text-2xs)] text-[var(--fg-tertiary)] lowercase tracking-widest">scroll</span>
+  <div class="absolute bottom-6 left-0 right-0 z-10 flex flex-col items-center gap-2 reveal">
+    <span class="font-mono text-[length:var(--text-2xs)] uppercase tracking-label text-[var(--fg-tertiary)]">scroll</span>
     <svg
       width="12"
       height="12"

@@ -2,27 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   ECLIPSE — design system (cinematográfico / espaço profundo)
+   Tokens extraídos da referência: fundo #060A10, osso #F2F0E9,
+   dourado #D9AF75, teal #183438. Display: Space Grotesk (tracking
+   apertado, caixa alta). Corpo: Manrope. Labels: uppercase, tracking largo.
+   ============================================================ */
+
 @layer base {
   :root {
+    /* tema padrão = espaço (dark). O modo claro vira o "sanctum". */
     color-scheme: light;
-    --bg: #F4F4F4;
-    --bg-alt: #FBFAF7;
-    --fg: #191818;
-    --fg-secondary: #525252;
-    --fg-tertiary: #737373;
-    --border: rgba(25, 24, 24, 0.12);
-    --border-subtle: rgba(25, 24, 24, 0.06);
-    --surface-ghost: rgba(25, 24, 24, 0.03);
-    --accent: #1B5DEF;
-    --accent-hover: #0F49C7;
-    --orange: #E25327;
 
-    --top-nav-height: 42px;
+    --bg: #F2F0E9;
+    --bg-alt: #EAE6DA;
+    --surface-ghost: rgba(11, 20, 24, 0.035);
+
+    --fg: #0B1418;
+    --fg-secondary: #4A5155;
+    --fg-tertiary: #7A8286;
+    --fg-inverse: #F2F0E9;
+
+    --border: rgba(11, 20, 24, 0.16);
+    --border-subtle: rgba(11, 20, 24, 0.08);
+
+    --accent: #A97C36;         /* dourado (ajustado p/ contraste no claro) */
+    --accent-hover: #8A6329;
+    --accent-2: #2E6B75;       /* teal secundário */
+    --teal: #183438;
+    --bone: #F1E7CF;
+    --gold-wash: rgba(169, 124, 54, 0.14);
+    --glow-wash: rgba(169, 124, 54, 0.20);
+    --star: rgba(11, 20, 24, 0.55);
+
+    --top-nav-height: 48px;
     --container-max: 1280px;
     --container-pad: clamp(1.25rem, 4vw, 2.5rem);
 
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
 
     --text-2xs: 0.6875rem;
     --text-xs: 0.75rem;
@@ -30,7 +49,8 @@
     --text-md: 1rem;
     --text-lg: 1.25rem;
     --text-xl: clamp(1.5rem, 2.4vw, 2rem);
-    --text-xxl: clamp(2.25rem, 4.5vw, 3.5rem);
+    --text-xxl: clamp(2.25rem, 6vw, 4.75rem);
+    --text-display: clamp(2.5rem, 8vw, 7rem);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -49,16 +69,27 @@
 
   html.dark {
     color-scheme: dark;
-    --bg: #0E0E0E;
-    --bg-alt: #141414;
-    --fg: #F4F4F4;
-    --fg-secondary: #A3A3A3;
-    --fg-tertiary: #6B6B6B;
-    --border: rgba(244, 244, 244, 0.12);
-    --border-subtle: rgba(244, 244, 244, 0.06);
-    --surface-ghost: rgba(244, 244, 244, 0.03);
-    --accent: #4F86F2;
-    --accent-hover: #7BA2F5;
+
+    --bg: #060A10;
+    --bg-alt: #0A1119;
+    --surface-ghost: rgba(242, 240, 233, 0.03);
+
+    --fg: #F2F0E9;
+    --fg-secondary: #9AA1A6;
+    --fg-tertiary: #5F666B;
+    --fg-inverse: #060A10;
+
+    --border: rgba(242, 240, 233, 0.14);
+    --border-subtle: rgba(242, 240, 233, 0.07);
+
+    --accent: #D9AF75;
+    --accent-hover: #EACB97;
+    --accent-2: #5B94A6;
+    --teal: #183438;
+    --bone: #F1E7CF;
+    --gold-wash: rgba(217, 175, 117, 0.16);
+    --glow-wash: rgba(217, 175, 117, 0.22);
+    --star: rgba(242, 240, 233, 0.85);
   }
 
   html {
@@ -70,9 +101,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
     *,
     *::before,
     *::after {
@@ -84,13 +113,13 @@
   }
 
   body {
-    @apply bg-[var(--bg)] text-[var(--fg)] font-display antialiased;
-    font-feature-settings: 'cv11';
+    @apply bg-[var(--bg)] text-[var(--fg)] font-sans antialiased;
+    font-feature-settings: 'ss01';
     overflow-x: hidden;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
     color: var(--fg);
   }
 
@@ -112,30 +141,33 @@
   }
 
   .nav-bg {
-    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
   }
 
   .nav-bg-strong {
-    background: color-mix(in srgb, var(--bg) 98%, transparent);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
   }
 
   .page-section {
-    @apply relative overflow-hidden py-20 sm:py-28;
+    @apply relative overflow-hidden py-24 sm:py-32;
   }
 
   .page-section--alt {
-    @apply bg-[var(--surface-ghost)];
+    background: var(--surface-ghost);
   }
 
-  .section-eyebrow {
-    @apply font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] tracking-wide;
+  /* rótulo técnico minúsculo, caixa alta, tracking largo (estilo ECLIPSE) */
+  .section-eyebrow,
+  .eyebrow {
+    @apply font-mono text-[var(--text-2xs)] text-[var(--accent)] uppercase tracking-label;
   }
 
   .system-annotation {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     line-height: 1.4;
-    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
     white-space: nowrap;
     user-select: none;
     color: var(--fg-secondary);
@@ -149,16 +181,18 @@
     user-select: none;
     line-height: 0.8;
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.04em;
     color: var(--fg);
-    opacity: 0.06;
+    opacity: 0.05;
     font-size: clamp(80px, 12vw, 160px);
     z-index: 0;
   }
 
+  /* ------- botões ------- */
   .btn {
-    @apply inline-flex items-center justify-center font-mono text-sm px-5 py-2.5 border border-transparent no-underline cursor-pointer relative overflow-hidden transition-[color,border-color,box-shadow];
+    @apply inline-flex items-center justify-center font-mono text-[var(--text-xs)] uppercase tracking-label px-6 py-3 border border-transparent no-underline cursor-pointer relative overflow-hidden;
+    transition-property: color, border-color, box-shadow, background-color;
     transition-duration: var(--motion-fast);
     transition-timing-function: var(--ease-standard);
   }
@@ -169,64 +203,58 @@
     border-color: var(--accent);
   }
 
-  .btn--primary::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--bg);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s var(--ease-standard);
-    z-index: -1;
-  }
-
   .btn--primary:hover {
-    color: var(--accent);
-    box-shadow: 0 4px 20px var(--blue-wash, rgba(27, 93, 239, 0.18));
-  }
-
-  .btn--primary:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
+    box-shadow: 0 6px 30px var(--glow-wash);
   }
 
   .btn--secondary {
     background: transparent;
     color: var(--fg);
-    border-color: var(--fg-tertiary);
+    border-color: var(--border);
   }
 
   .btn--secondary:hover {
     border-color: var(--accent);
+    color: var(--accent);
   }
 
   .btn--large {
-    padding: 1rem 1.75rem;
-    font-size: var(--text-md);
+    padding: 1.05rem 2rem;
+    font-size: var(--text-sm);
   }
 
   .btn--ghost {
     @apply text-[var(--fg-secondary)] hover:text-[var(--fg)];
   }
 
+  /* aliases usados nas páginas de case */
+  .btn-secondary { @apply btn btn--secondary; }
+  .btn-ghost { @apply btn--ghost; }
+  .link-underline {
+    @apply text-[var(--accent)] underline underline-offset-4 decoration-1 hover:text-[var(--accent-hover)];
+  }
+  .section { @apply relative overflow-hidden pt-[calc(var(--top-nav-height)+var(--space-7))] pb-[var(--space-8)]; }
+
+  /* ------- cards ------- */
   .work-card {
-    @apply relative flex flex-col gap-4 rounded-md border border-[var(--border)] bg-[var(--bg)] p-6 transition-colors;
+    @apply relative flex flex-col gap-4 rounded-sm border border-[var(--border)] bg-[var(--bg-alt)] p-6 transition-colors;
   }
 
   .work-card:hover {
     @apply border-[var(--accent)];
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   }
 
   .work-card__title {
-    @apply font-display font-semibold tracking-tightish;
+    @apply font-display font-medium tracking-tightish;
   }
 
   .work-card__meta {
-    @apply font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] uppercase tracking-wide;
+    @apply font-mono text-[var(--text-2xs)] text-[var(--fg-secondary)] uppercase tracking-label;
   }
 
   .work-tag {
-    @apply font-mono text-[var(--text-2xs)] px-2 py-1 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-secondary)] tracking-wide;
+    @apply font-mono text-[var(--text-2xs)] px-2 py-1 border border-[var(--border-subtle)] bg-[var(--surface-ghost)] text-[var(--fg-secondary)] uppercase tracking-wide;
   }
 
   .glyph {
@@ -253,12 +281,95 @@
     background: var(--glyph-color, var(--accent));
   }
 
-  .glyph--orange { --glyph-color: var(--orange); }
+  .glyph--orange { --glyph-color: var(--accent-2); }
   .glyph--blue   { --glyph-color: var(--accent); }
   .glyph--black  { --glyph-color: var(--fg); }
 }
 
 @layer utilities {
+  /* ------ campo de estrelas + nebulosa (100% CSS, sem JS) ------ */
+  .starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .starfield__stars,
+  .starfield__stars--far,
+  .starfield__stars--near {
+    position: absolute;
+    inset: -10%;
+    background-repeat: repeat;
+  }
+
+  .starfield__stars {
+    opacity: 0.9;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, var(--star), transparent),
+      radial-gradient(1px 1px at 140px 90px, var(--star), transparent),
+      radial-gradient(1.4px 1.4px at 260px 180px, var(--star), transparent),
+      radial-gradient(1px 1px at 340px 60px, var(--star), transparent),
+      radial-gradient(1px 1px at 80px 220px, var(--star), transparent);
+    background-size: 400px 300px;
+  }
+
+  .starfield__stars--far {
+    opacity: 0.45;
+    background-image:
+      radial-gradient(1px 1px at 60px 120px, var(--star), transparent),
+      radial-gradient(1px 1px at 220px 40px, var(--star), transparent),
+      radial-gradient(1px 1px at 300px 260px, var(--star), transparent);
+    background-size: 320px 320px;
+  }
+
+  .starfield__stars--near {
+    opacity: 0.7;
+    background-image:
+      radial-gradient(1.6px 1.6px at 90px 200px, var(--star), transparent),
+      radial-gradient(1.6px 1.6px at 420px 120px, var(--star), transparent);
+    background-size: 520px 460px;
+  }
+
+  .starfield__nebula {
+    position: absolute;
+    inset: -30% -10% 0;
+    background:
+      radial-gradient(60% 45% at 75% 8%, rgba(217, 175, 117, 0.16), transparent 60%),
+      radial-gradient(50% 40% at 18% 22%, rgba(24, 52, 56, 0.55), transparent 62%),
+      radial-gradient(80% 60% at 50% 120%, rgba(91, 148, 166, 0.12), transparent 60%);
+    filter: blur(6px);
+  }
+
+  /* fundo fixo global (aplicado no body via .site-bg) */
+  .site-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--bg);
+  }
+
+  .site-bg__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(0deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent 80%);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .text-balance { text-wrap: balance; }
+
   .reveal {
     opacity: 0;
     transform: translateY(16px);
@@ -307,49 +418,5 @@
   html:not(.js-ready) .reveal-stagger > * {
     opacity: 1;
     transform: none;
-  }
-
-  .text-balance { text-wrap: balance; }
-
-  /* dot-grid bg (parallax bg behind hero) */
-  .dot-grid {
-    position: absolute;
-    inset: -20% 0;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .dot-grid__pattern {
-    position: absolute;
-    inset: 0;
-    opacity: 0.45;
-    background-image: radial-gradient(circle, var(--fg) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: 12px 12px;
-    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
-  }
-
-  /* data-rain (subtle vertical lines, evoca o data-rain do template) */
-  .data-rain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    overflow: hidden;
-    opacity: 0.07;
-    background-image: repeating-linear-gradient(
-      180deg,
-      transparent 0,
-      transparent 18px,
-      var(--accent) 18px,
-      var(--accent) 19px
-    );
-    background-size: 36px 100%;
-    mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
   }
 }

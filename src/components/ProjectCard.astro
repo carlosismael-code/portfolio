@@ -38,7 +38,7 @@ const glyphs: Record<number, boolean[]> = {
           ))}
         </div>
       </div>
-      <h3 class="work-card__title text-[var(--text-lg)] mt-1">
+      <h3 class="work-card__title text-[length:var(--text-lg)] mt-1">
         {data.title}
       </h3>
       <p class="work-card__meta">
@@ -47,14 +47,14 @@ const glyphs: Record<number, boolean[]> = {
     </div>
     <span
       class:list={[
-        'shrink-0 inline-flex items-center font-mono text-[var(--text-2xs)] px-2 py-1 border border-[var(--border)] text-[var(--fg-secondary)] lowercase tracking-wide',
+        'shrink-0 inline-flex items-center font-mono text-[length:var(--text-2xs)] px-2 py-1 border border-[var(--border)] text-[var(--fg-secondary)] uppercase tracking-label',
       ]}
     >
       {statusLabels[data.status]}
     </span>
   </header>
 
-  <p class="text-[var(--fg-secondary)] leading-relaxed font-display">
+  <p class="text-[var(--fg-secondary)] leading-relaxed">
     {data.summary}
   </p>
 
@@ -80,7 +80,7 @@ const glyphs: Record<number, boolean[]> = {
       }
     </ul>
 
-    <div class="flex items-center gap-4 font-mono text-[var(--text-xs)]">
+    <div class="flex items-center gap-4 font-mono text-[length:var(--text-xs)]">
       <a
         href={`/projects/${id}/`}
         class="inline-flex items-center gap-1 text-[var(--fg)] hover:text-[var(--accent)] no-underline"

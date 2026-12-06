@@ -93,7 +93,7 @@ export const TECH_STACK: TechItem[] = [
     name: 'Nginx',
     category: 'DevOps',
     url: 'https://nginx.org',
-    note: 'Reverse proxy & static',
+    note: 'Reverse proxy e static',
     icon: nginx,
   },
   {

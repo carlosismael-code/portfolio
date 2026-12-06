@@ -51,24 +51,24 @@ const items: TimelineItem[] = [
                 'absolute -left-[33px] sm:-left-[41px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2',
                 item.type === 'education'
                   ? 'border-[var(--accent)] bg-[var(--bg)]'
-                  : 'border-[var(--orange)] bg-[var(--bg)]',
+                  : 'border-[var(--accent-2)] bg-[var(--bg)]',
               ]}
               aria-hidden="true"
             />
             <div class="flex flex-col gap-2">
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span class="font-mono text-[var(--text-2xs)] text-[var(--fg-secondary)] lowercase tracking-widest">
+                <span class="font-mono text-[length:var(--text-2xs)] text-[var(--fg-secondary)] uppercase tracking-label">
                   {item.period}
                 </span>
-                <span class="font-mono text-[var(--text-2xs)] text-[var(--fg-secondary)]">·</span>
-                <span class="font-mono text-[var(--text-2xs)] text-[var(--fg-secondary)] lowercase tracking-widest">
+                <span class="font-mono text-[length:var(--text-2xs)] text-[var(--fg-secondary)]">·</span>
+                <span class="font-mono text-[length:var(--text-2xs)] text-[var(--fg-secondary)] uppercase tracking-label">
                   {item.type === 'education' ? 'formação' : 'projetos'}
                 </span>
               </div>
-              <h3 class="font-display font-semibold text-[var(--text-lg)] tracking-tightish">
+              <h3 class="font-display font-medium text-[length:var(--text-lg)] tracking-tightish">
                 {item.title}
               </h3>
-              <p class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] lowercase">
+              <p class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] uppercase tracking-label">
                 {item.org}
               </p>
               <p class="text-[var(--fg-secondary)] leading-relaxed max-w-2xl font-display">

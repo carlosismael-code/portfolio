@@ -11,29 +11,29 @@ const year = new Date().getFullYear();
   ></div>
 
   <div class="container-page relative z-10 py-20 flex flex-col items-center gap-6">
-    <span class="font-display font-semibold tracking-tightish text-[clamp(48px,10vw,110px)] leading-none text-[var(--fg)]">
+    <span class="font-display font-medium tracking-tightish text-[clamp(48px,10vw,110px)] leading-none text-[var(--fg)]">
       {SITE.name.toUpperCase()}
     </span>
 
 
     <nav aria-label="Navegação do rodapé" class="flex flex-wrap justify-center gap-8 mt-8 text-left">
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-[var(--text-sm)] text-[var(--fg)] lowercase">navegação</span>
-        <a href="#about" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">sobre</a>
-        <a href="#stack" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">stack</a>
-        <a href="#projects" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">projetos</a>
-        <a href="#contact" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">contato</a>
+        <span class="font-mono text-[length:var(--text-sm)] text-[var(--fg)] uppercase tracking-label">navegação</span>
+        <a href="#about" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">sobre</a>
+        <a href="#stack" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">stack</a>
+        <a href="#projects" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">projetos</a>
+        <a href="#contact" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">contato</a>
       </div>
       <div class="flex flex-col gap-2">
-        <span class="font-mono text-[var(--text-sm)] text-[var(--fg)] lowercase">redes</span>
-        <a href={SITE.social.github} target="_blank" rel="noopener noreferrer" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">github</a>
-        <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">linkedin</a>
-        <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">whatsapp</a>
-        <a href={`mailto:${SITE.email}`} class="font-mono text-[var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline lowercase">email</a>
+        <span class="font-mono text-[length:var(--text-sm)] text-[var(--fg)] uppercase tracking-label">redes</span>
+        <a href={SITE.social.github} target="_blank" rel="noopener noreferrer" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">github</a>
+        <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">linkedin</a>
+        <a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">whatsapp</a>
+        <a href={`mailto:${SITE.email}`} class="font-mono text-[length:var(--text-xs)] text-[var(--fg-secondary)] hover:text-[var(--fg)] no-underline uppercase tracking-label">email</a>
       </div>
     </nav>
 
-    <div class="flex items-center gap-3 mt-4 font-mono text-[var(--text-2xs)] text-[var(--fg-secondary)] lowercase">
+    <div class="flex items-center gap-3 mt-4 font-mono text-[length:var(--text-2xs)] text-[var(--fg-secondary)] uppercase tracking-label">
       <span>© {year} {SITE.name}</span>
       <span class="text-[var(--fg-tertiary)]">·</span>
       <span>astro + tailwind</span>
